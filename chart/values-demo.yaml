@@ -1,0 +1,6 @@
+replicaCount: 2
+imagePullSecrets:
+  - name: ghcr-pull
+config:
+  entorno: demo
+  saludo: Hola desde Argo CD

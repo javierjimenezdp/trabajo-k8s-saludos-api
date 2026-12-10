@@ -1,0 +1,19 @@
+replicaCount: 1
+image:
+  repository: saludos-api
+  tag: "dev"
+  digest: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+service:
+  port: 80
+config:
+  entorno: local
+  saludo: Hola desde Kubernetes
+resources:
+  requests:
+    cpu: 50m
+    memory: 32Mi
+  limits:
+    cpu: 250m
+    memory: 96Mi
