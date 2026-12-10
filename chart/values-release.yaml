@@ -1,1 +1,6 @@
-{}
+{
+  "image": {
+    "repository": "ghcr.io/javierjimenezdp/trabajo-k8s-saludos-api",
+    "digest": "sha256:44b588c0af2814c924ca13ad0ed0e1fd590c7b0fce170ac9f729b07768004541"
+  }
+}
