@@ -38,7 +38,7 @@ config=$(kubectl -n saludos-demo get deployment saludos-api -o json |
 kubectl -n saludos-demo port-forward service/saludos-api 18080:80 &
 forward_pid=$!
 trap 'kill "$forward_pid" 2>/dev/null || true' EXIT
-curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 1 \
+curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 1 \
   http://127.0.0.1:18080/readyz | tee /tmp/saludos-ready.json | jq -e '.estado == "listo"'
 curl --fail --silent --show-error http://127.0.0.1:18080/ |
   tee /tmp/saludos-demo.json | jq -e --arg version "$GITHUB_SHA" --argjson config "$config" \
