@@ -1,0 +1,19 @@
+La API responde a través del Service
+El acceso por port-forward verificó readiness y la respuesta JSON con el SHA de la imagen publicada.
+GitHub Actions · verificar-gitops · job 149294559346
+https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/actions/runs/48586422801/job/149294559346
+
+REGISTRO ORIGINAL (selección, fecha y hora UTC)
+2026-12-10T15:58:20.6138822Z   EXPECTED_IMAGE: ghcr.io/javierjimenezdp/trabajo-k8s-saludos-api@sha256:44b588c0af2814c924ca13ad0ed0e1fd590c7b0fce170ac9f729b07768004541
+2026-12-10T16:01:44.7674508Z Forwarding from 127.0.0.1:18080 -> 8080
+2026-12-10T16:01:45.7196629Z Handling connection for 18080
+2026-12-10T16:01:45.7252048Z true
+2026-12-10T16:01:45.7327606Z Handling connection for 18080
+2026-12-10T16:01:45.7378872Z true
+
+CONTEXTO O CONFIGURACIÓN
+Aserciones del job, en orden
+/readyz → estado = listo
+/ → servicio = saludos-api
+/ → entorno = demo · mensaje = Hola desde Argo CD
+/ → version = 9cee1b872de376736def51937c07f0cf2ce9f20f

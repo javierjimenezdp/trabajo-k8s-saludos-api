@@ -1,0 +1,21 @@
+Construcción y prueba de la imagen Docker
+Actions ejecutó la imagen, comprobó las sondas y el saludo, y verificó el UID 10001.
+GitHub Actions · publicar · job 149294208331
+https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/actions/runs/48586422801/job/149294208331
+
+REGISTRO ORIGINAL (selección, fecha y hora UTC)
+2026-12-10T15:56:56.9340232Z docker build --provenance=false --build-arg APP_VERSION="$GITHUB_SHA" \
+2026-12-10T15:57:05.9589074Z #8 [3/3] COPY app.py .
+2026-12-10T15:57:05.9594652Z #9 naming to ghcr.io/javierjimenezdp/trabajo-k8s-saludos-api:9cee1b872de376736def51937c07f0cf2ce9f20f done
+2026-12-10T15:56:56.9341797Z bash scripts/smoke-image.sh "$image" "$GITHUB_SHA"
+2026-12-10T15:57:07.7795007Z true
+2026-12-10T15:57:07.7870249Z true
+2026-12-10T15:57:07.7938838Z true
+
+CONTEXTO O CONFIGURACIÓN
+FROM python:3.13-slim
+ARG APP_VERSION=dev
+COPY app.py .
+USER 10001:10001
+EXPOSE 8080
+CMD ["python", "app.py"]

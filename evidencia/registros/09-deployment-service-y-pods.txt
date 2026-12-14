@@ -1,0 +1,19 @@
+Dos réplicas sirven el microservicio
+El Deployment terminó el rollout. Los dos Pods estaban Running y el Service expuso el puerto 80 dentro del clúster.
+GitHub Actions · verificar-gitops · job 149294559346
+https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/actions/runs/48586422801/job/149294559346
+
+REGISTRO ORIGINAL (selección, fecha y hora UTC)
+2026-12-10T16:01:44.5501577Z deployment "saludos-api" successfully rolled out
+2026-12-10T16:01:44.6047271Z NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+2026-12-10T16:01:44.6072007Z deployment.apps/saludos-api   2/2     2            2           7s
+2026-12-10T16:01:44.6091703Z service/saludos-api   ClusterIP   10.96.214.166   <none>        80/TCP    7s
+2026-12-10T16:01:44.6108379Z NAME                              READY   STATUS    RESTARTS   AGE
+2026-12-10T16:01:44.6108932Z pod/saludos-api-8774b88c8-2rhpv   1/1     Running   0          7s
+2026-12-10T16:01:44.6109437Z pod/saludos-api-8774b88c8-xgngm   1/1     Running   0          7s
+
+CONTEXTO O CONFIGURACIÓN
+Deployment: saludos-api
+Service: ClusterIP · 80/TCP
+Contenedor: 8080/TCP
+Sondas: /healthz y /readyz

@@ -1,0 +1,16 @@
+Un commit activa todo el pipeline
+El evento push en main inició la validación, la publicación y la verificación E2E.
+GitHub Actions · validar · job 149294044818
+https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/actions/runs/48586422801/job/149294044818
+
+REGISTRO ORIGINAL (selección, fecha y hora UTC)
+2026-12-10T15:56:40.5302685Z  * [new ref]         9cee1b872de376736def51937c07f0cf2ce9f20f -> origin/main
+
+CONTEXTO O CONFIGURACIÓN
+Evento: push · Rama: main
+Commit de código: 9cee1b872de376736def51937c07f0cf2ce9f20f
+validar  ✓     publicar  ✓     verificar-gitops  ✓
+.github/workflows/ci-cd.yml
+on:
+  push:
+    branches: [main]

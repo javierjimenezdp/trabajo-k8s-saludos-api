@@ -1,0 +1,20 @@
+Un chart Helm con valores base y demo
+Helm validó ambos perfiles. Demo configura dos réplicas y toma el digest de la publicación.
+GitHub Actions · validar · job 149294044818
+https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/actions/runs/48586422801/job/149294044818
+
+REGISTRO ORIGINAL (selección, fecha y hora UTC)
+2026-12-10T15:56:44.9388213Z 1 chart(s) linted, 0 chart(s) failed
+2026-12-10T15:56:44.9822547Z 1 chart(s) linted, 0 chart(s) failed
+2026-12-10T15:56:45.0211940Z # Source: saludos-api/templates/service.yaml
+2026-12-10T15:56:45.0238300Z # Source: saludos-api/templates/deployment.yaml
+2026-12-10T15:56:45.0243674Z   replicas: 2
+2026-12-10T15:56:45.0255810Z               value: "Hola desde Argo CD"
+2026-12-10T15:56:45.0256101Z           readinessProbe:
+2026-12-10T15:56:45.0257568Z           livenessProbe:
+
+CONTEXTO O CONFIGURACIÓN
+base  réplicas=1  "local"  "Hola desde Kubernetes"
+      saludos-api:dev
+demo  réplicas=2  "demo"  "Hola desde Argo CD"
+      ghcr.io/javierjimenezdp/trabajo-k8s-saludos-api@sha256:44b588c0af2814c924ca13ad0ed0e1fd590c7b0fce170ac9f729b07768004541

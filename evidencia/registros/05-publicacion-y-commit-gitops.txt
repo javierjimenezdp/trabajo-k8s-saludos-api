@@ -1,0 +1,15 @@
+GHCR entrega el digest y CI lo escribe en Git
+La etiqueta identifica el commit de código. El digest fija la imagen que debe ejecutar Kubernetes.
+GitHub Actions · publicar · job 149294208331
+https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/actions/runs/48586422801/job/149294208331
+
+REGISTRO ORIGINAL (selección, fecha y hora UTC)
+2026-12-10T15:57:08.7106889Z Login Succeeded
+2026-12-10T15:57:12.9701219Z 9cee1b872de376736def51937c07f0cf2ce9f20f: digest: sha256:44b588c0af2814c924ca13ad0ed0e1fd590c7b0fce170ac9f729b07768004541 size: 1482
+2026-12-10T15:57:13.3102244Z [main c5c3ddb] ci: desplegar saludos-api 9cee1b872de3
+2026-12-10T15:57:14.4874894Z    9cee1b8..c5c3ddb  HEAD -> main
+
+CONTEXTO O CONFIGURACIÓN
+chart/values-release.yaml
+Repositorio: ghcr.io/javierjimenezdp/trabajo-k8s-saludos-api
+sha256:44b588c0af2814c924ca13ad0ed0e1fd590c7b0fce170ac9f729b07768004541

@@ -1,0 +1,19 @@
+La API HTTP pasa las pruebas
+Las pruebas confirman el saludo configurable, ambas sondas y el 404 de una ruta inválida.
+GitHub Actions · validar · job 149294044818
+https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/actions/runs/48586422801/job/149294044818
+
+REGISTRO ORIGINAL (selección, fecha y hora UTC)
+2026-12-10T15:56:42.2763302Z ##[group]Run python -m unittest discover -s tests -v
+2026-12-10T15:56:44.3717350Z test_ruta_inexistente (test_http.ApiTest.test_ruta_inexistente) ... 127.0.0.1 - - [10/Dec/2026 15:56:44] "GET /desconocida HTTP/1.1" 404 -
+2026-12-10T15:56:44.3733250Z test_saludo_configurable (test_http.ApiTest.test_saludo_configurable) ... 127.0.0.1 - - [10/Dec/2026 15:56:44] "GET /?demo=1 HTTP/1.1" 200 -
+2026-12-10T15:56:44.3761752Z test_sondas (test_http.ApiTest.test_sondas) ... 127.0.0.1 - - [10/Dec/2026 15:56:44] "GET /healthz HTTP/1.1" 200 -
+2026-12-10T15:56:44.3762820Z 127.0.0.1 - - [10/Dec/2026 15:56:44] "GET /readyz HTTP/1.1" 200 -
+2026-12-10T15:56:44.8763647Z Ran 3 tests in 0.542s
+2026-12-10T15:56:44.8775731Z OK
+
+CONTEXTO O CONFIGURACIÓN
+GET /           → servicio, mensaje, entorno y versión
+GET /healthz    → liveness
+GET /readyz     → readiness
+GET desconocido → 404 con cuerpo JSON

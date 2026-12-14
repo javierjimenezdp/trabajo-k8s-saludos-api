@@ -1,0 +1,14 @@
+Argo CD sincroniza la revisión exacta
+El mismo SHA figura como revisión esperada y como revisión sincronizada. El estado final fue Healthy.
+GitHub Actions · verificar-gitops · job 149294559346
+https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/actions/runs/48586422801/job/149294559346
+
+REGISTRO ORIGINAL (selección, fecha y hora UTC)
+2026-12-10T15:58:20.6138428Z   EXPECTED_REVISION: c5c3ddbcae72c42108542a20af2e162b7ee66b75
+2026-12-10T16:01:44.5000660Z Argo CD: Synced Healthy c5c3ddbcae72c42108542a20af2e162b7ee66b75
+
+CONTEXTO O CONFIGURACIÓN
+scripts/verify-gitops.sh
+1. Leer estado, salud y revisión de Application.
+2. Esperar Synced y Healthy en la revisión esperada.
+3. Comprobar el digest en el Deployment.

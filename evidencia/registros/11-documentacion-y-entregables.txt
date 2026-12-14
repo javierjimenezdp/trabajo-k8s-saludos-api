@@ -1,0 +1,14 @@
+Código comentado, guía y video
+El README explica la reproducción desde cero. El índice visual conecta cada criterio con la evidencia correspondiente.
+Archivos de la entrega
+
+CONTEXTO O CONFIGURACIÓN
+README.md                   Arquitectura, ejecución y diagnóstico
+app.py y Dockerfile         Microservicio e imagen
+chart/ y gitops/            Helm y Argo CD
+scripts/                    Verificación comentada
+.github/workflows/          Pipeline de CI/CD
+evidencia/                  Imágenes y registros
+Video de presentacion.mp4   Recorrido visual
+Helm selecciona el digest de CI y conserva la etiqueta para el entorno local.
+La prueba de Argo CD exige la coincidencia de estado, salud y revisión.

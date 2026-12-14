@@ -1,0 +1,19 @@
+Argo CD conecta Git y registra la aplicación
+La fuente apunta a main y al chart Helm. El clúster dispone de credenciales separadas para Git y GHCR.
+GitHub Actions · verificar-gitops · job 149294559346
+https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/actions/runs/48586422801/job/149294559346
+
+REGISTRO ORIGINAL (selección, fecha y hora UTC)
+2026-12-10T15:58:20.7972555Z secret/saludos-repo created
+2026-12-10T15:58:20.9822356Z secret/saludos-repo labeled
+2026-12-10T15:58:21.1359695Z secret/ghcr-pull created
+2026-12-10T15:58:26.6458311Z application.argoproj.io/saludos-api created
+
+CONTEXTO O CONFIGURACIÓN
+gitops/application.yaml
+repoURL: https://github.com/javierjimenezdp/trabajo-k8s-saludos-api.git
+targetRevision: main
+path: chart
+valueFiles: values-demo.yaml y values-release.yaml
+destination.namespace: saludos-demo
+syncPolicy.automated: prune y selfHeal

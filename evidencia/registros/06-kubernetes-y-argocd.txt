@@ -1,0 +1,18 @@
+Kubernetes inicia y Argo CD se instala
+kind levantó el plano de control. Kubernetes aplicó el controlador, el servidor de repositorios y el CRD Application.
+GitHub Actions · verificar-gitops · job 149294559346
+https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/actions/runs/48586422801/job/149294559346
+
+REGISTRO ORIGINAL (selección, fecha y hora UTC)
+2026-12-10T15:57:20.9235049Z   node_image: kindest/node:v1.33.1
+2026-12-10T15:57:48.3122398Z  ✓ Preparing nodes 📦
+2026-12-10T15:58:20.4682688Z  ✓ Waiting ≤ 1m0s for control-plane = Ready ⏳
+2026-12-10T15:58:25.0371206Z deployment.apps/argocd-repo-server serverside-applied
+2026-12-10T15:58:25.2963335Z statefulset.apps/argocd-application-controller serverside-applied
+2026-12-10T15:58:25.8801211Z customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io condition met
+
+CONTEXTO O CONFIGURACIÓN
+Clúster temporal: trabajo-k8s
+Kubernetes: v1.33.1
+Namespace de Argo CD: argocd
+Instalación: scripts/bootstrap.ps1
