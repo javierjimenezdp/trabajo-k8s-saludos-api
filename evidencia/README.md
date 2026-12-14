@@ -33,7 +33,7 @@ El push a `main` activó las tres etapas. El registro devolvió el digest de la 
 | 08 · Sincronización GitOps | El SHA esperado coincide con el SHA marcado `Synced Healthy`. | [Ver imagen](imagenes/08-argo-sincronizacion.png) · [Leer registro](registros/08-argo-sincronizacion.txt) |
 | 09 · Deployment, Service y Pods | Rollout correcto, **2/2** réplicas listas, dos Pods `Running` y el Service ClusterIP en el puerto 80. | [Ver imagen](imagenes/09-deployment-service-y-pods.png) · [Leer registro](registros/09-deployment-service-y-pods.txt) |
 | 10 · Prueba HTTP en Kubernetes | Reenvío al Service y dos aserciones HTTP exitosas. El job exigió respuesta de readiness, saludo demo y SHA del código. | [Ver imagen](imagenes/10-peticion-http-e2e.png) · [Leer registro](registros/10-peticion-http-e2e.txt) |
-| 11 · Documentación y entrega | Estructura de archivos, comentarios de diseño, guía de ejecución, evidencia y capítulo de cierre del video. | [Ver imagen](imagenes/11-documentacion-y-entregables.png) · [Leer detalle](registros/11-documentacion-y-entregables.txt) |
+| 11 · Documentación y entrega | Estructura de archivos, comentarios de diseño, guía de ejecución, evidencia y video de presentación. | [Ver imagen](imagenes/11-documentacion-y-entregables.png) · [Leer detalle](registros/11-documentacion-y-entregables.txt) |
 
 ## Matriz del enunciado
 
@@ -65,4 +65,4 @@ El push a `main` activó las tres etapas. El registro devolvió el digest de la 
 - [Commit de código](https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/commit/9cee1b872de376736def51937c07f0cf2ce9f20f)
 - [Commit de configuración](https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/commit/c5c3ddbcae72c42108542a20af2e162b7ee66b75)
 
-En el video, los capítulos siguen la misma numeración de las imágenes. Los enlaces locales permiten revisar la entrega extraída, incluso sin iniciar sesión en el repositorio.
+La [grabación final](../Video%20de%20presentacion.mp4) presenta el recorrido con los pantallazos del run. Los enlaces locales permiten revisar la entrega extraída, incluso sin iniciar sesión en el repositorio.

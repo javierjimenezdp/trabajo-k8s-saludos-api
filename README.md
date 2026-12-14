@@ -29,7 +29,7 @@ El 13 de diciembre de 2026, un push a `main` activó la ejecución documentada e
 | Kubernetes | `saludos-demo` · Deployment y Service `saludos-api` |
 | Argo CD | `argocd` · Application `saludos-api` |
 
-El clúster de verificación se creó para esa ejecución. Los pantallazos conservan la salida original. El video y los paneles explicativos también documentan el run inicial del 10 de diciembre.
+El clúster de verificación se creó para esa ejecución. Los pantallazos conservan la salida original. Los paneles explicativos también documentan el run inicial del 10 de diciembre.
 
 ## 2. Arquitectura
 
