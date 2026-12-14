@@ -17,6 +17,7 @@ if ($LASTEXITCODE) { throw 'No se pudo instalar Argo CD.' }
 kubectl wait --for=condition=Established crd/applications.argoproj.io --timeout=120s
 if ($LASTEXITCODE) { throw 'El CRD Application no quedó disponible.' }
 
+# Las cadenas JSON son escalares válidos en YAML y protegen la URL y la rama al sustituirlas.
 $template = Get-Content -Raw (Join-Path $PSScriptRoot '../gitops/application.yaml')
 $template.Replace('__REPO_URL__', (ConvertTo-Json -InputObject $RepoUrl -Compress)).Replace('__BRANCH__', (ConvertTo-Json -InputObject $Branch -Compress)) |
     kubectl apply -f -

@@ -5,6 +5,7 @@ repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
 kubectl create namespace argocd
 kubectl create namespace saludos-demo
 
+# Argo CD lee Git con un secreto. Kubernetes usa un secreto distinto para descargar la imagen.
 kubectl -n argocd create secret generic saludos-repo \
   --from-literal=type=git --from-literal=url="$repo" \
   --from-literal=username=x-access-token --from-literal=password="$LAB_TOKEN"
@@ -13,6 +14,7 @@ kubectl -n saludos-demo create secret docker-registry ghcr-pull \
   --docker-server=ghcr.io --docker-username="$GITHUB_ACTOR" --docker-password="$LAB_TOKEN"
 
 pwsh -NoProfile -File scripts/bootstrap.ps1 -RepoUrl "$repo"
+# Exigir la revisión exacta evita que una sincronización saludable anterior pase la prueba.
 for attempt in {1..72}; do
   snapshot=$(kubectl -n argocd get application saludos-api \
     -o jsonpath='{.status.sync.status}{" "}{.status.health.status}{" "}{.status.sync.revision}')
@@ -40,16 +42,19 @@ forward_pid=$!
 trap 'kill "$forward_pid" 2>/dev/null || true' EXIT
 curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 1 \
   http://127.0.0.1:18080/readyz | tee /tmp/saludos-ready.json | jq -e '.estado == "listo"'
+# GITHUB_SHA identifica el código que produjo la imagen. EXPECTED_REVISION identifica su commit GitOps.
 curl --fail --silent --show-error http://127.0.0.1:18080/ |
   tee /tmp/saludos-demo.json | jq -e --arg version "$GITHUB_SHA" --argjson config "$config" \
     '.servicio == "saludos-api" and .entorno == $config.ENTORNO and
      .mensaje == $config.SALUDO and .version == $version'
 
+api_body=$(jq -c . /tmp/saludos-demo.json)
+ready_body=$(jq -c . /tmp/saludos-ready.json)
+printf 'API: %s\nReadiness: %s\n' "$api_body" "$ready_body"
+
 {
-  echo '### Verificación en Kubernetes'
-  echo "- Argo CD: `$snapshot`"
-  echo "- Imagen: `$EXPECTED_IMAGE`"
-  echo '- Réplicas listas: 2 de 2'
-  echo "- API: `$(jq -c . /tmp/saludos-demo.json)`"
-  echo "- Readiness: `$(jq -c . /tmp/saludos-ready.json)`"
+  printf '### Verificación en Kubernetes\n\n'
+  # Los formatos con comillas simples conservan los delimitadores de código en Markdown.
+  printf -- '- Argo CD: `%s`\n- Imagen: `%s`\n' "$snapshot" "$EXPECTED_IMAGE"
+  printf -- '- Réplicas listas: 2 de 2\n- API: `%s`\n- Readiness: `%s`\n' "$api_body" "$ready_body"
 } >> "$GITHUB_STEP_SUMMARY"

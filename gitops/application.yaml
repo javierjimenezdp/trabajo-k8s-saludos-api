@@ -12,12 +12,14 @@ spec:
     helm:
       releaseName: saludos-api
       valueFiles:
+        # Helm combina los valores base, el override demo y, por último, la imagen de CI.
         - values-demo.yaml
         - values-release.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: saludos-demo
   syncPolicy:
+    # Argo CD reconcilia la revisión de Git de forma automática y corrige la deriva del clúster.
     automated:
       prune: true
       selfHeal: true
