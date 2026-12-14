@@ -47,15 +47,15 @@ El push a `main` activó las tres etapas. El registro devolvió el digest de la 
 | Configurar el repositorio Git como origen | `repoURL` y `targetRevision` en la [Application](../gitops/application.yaml), con secreto de repositorio en el clúster. | [07](imagenes/07-repositorio-y-application.png), [08](imagenes/08-argo-sincronizacion.png) |
 | Definir Application usando Helm | `source.path: chart`, `source.helm.valueFiles`, destino y sincronización automática en la [Application](../gitops/application.yaml). | [07](imagenes/07-repositorio-y-application.png), [08](imagenes/08-argo-sincronizacion.png), [09](imagenes/09-deployment-service-y-pods.png) |
 | Detectar commits en una rama y automatizar construcción y despliegue | [Workflow de GitHub Actions](../.github/workflows/ci-cd.yml) para `main`, [actualización del digest](../scripts/set_release.py) y [verificación en Kubernetes](../scripts/verify-gitops.sh). | [01](imagenes/01-commit-y-pipeline.png), [03](imagenes/03-docker.png), [05](imagenes/05-publicacion-y-commit-gitops.png), [08](imagenes/08-argo-sincronizacion.png), [10](imagenes/10-peticion-http-e2e.png) |
-| Entregar el código y presentar el resultado | [Guía](../README.md) y [video incluido](../Video%20de%20presentacion.mp4). | [11](imagenes/11-documentacion-y-entregables.png) |
+| Entregar el código y presentar el resultado | [Guía](../README.md) y [video incluido](../VideoExplicacionUniSabana.mp4). | [11](imagenes/11-documentacion-y-entregables.png) |
 
 ## Matriz de evaluación
 
 | Criterio de nivel Excelente | Evidencia directa |
 | --- | --- |
 | **Microservicio funcional, Docker, chart estructurado con valores personalizados, Kubernetes e integración con Argo CD** | [Pruebas HTTP](imagenes/02-api-funcional.png), [imagen Docker](imagenes/03-docker.png), [base y demo](imagenes/04-helm-valores.png), [instalación de Argo CD](imagenes/06-kubernetes-y-argocd.png), [aplicación sincronizada](imagenes/08-argo-sincronizacion.png) y [dos réplicas listas](imagenes/09-deployment-service-y-pods.png). |
-| **Pipelines automatizados, detección de commits, despliegue exitoso, código estructurado y video del resultado** | [Disparador y trabajos](imagenes/01-commit-y-pipeline.png), [commit GitOps](imagenes/05-publicacion-y-commit-gitops.png), [solicitud E2E](imagenes/10-peticion-http-e2e.png), [estructura](imagenes/11-documentacion-y-entregables.png) y [video](../Video%20de%20presentacion.mp4). |
-| **Documentación, claridad del código, comentarios, estructura de archivos y presentación del flujo** | [README de principio a fin](../README.md), [selección de imagen por digest](../chart/templates/_helpers.tpl), [validación de revisión exacta](../scripts/verify-gitops.sh), este índice, [estructura de archivos](imagenes/11-documentacion-y-entregables.png) y [video](../Video%20de%20presentacion.mp4). |
+| **Pipelines automatizados, detección de commits, despliegue exitoso, código estructurado y video del resultado** | [Disparador y trabajos](imagenes/01-commit-y-pipeline.png), [commit GitOps](imagenes/05-publicacion-y-commit-gitops.png), [solicitud E2E](imagenes/10-peticion-http-e2e.png), [estructura](imagenes/11-documentacion-y-entregables.png) y [video](../VideoExplicacionUniSabana.mp4). |
+| **Documentación, claridad del código, comentarios, estructura de archivos y presentación del flujo** | [README de principio a fin](../README.md), [selección de imagen por digest](../chart/templates/_helpers.tpl), [validación de revisión exacta](../scripts/verify-gitops.sh), este índice, [estructura de archivos](imagenes/11-documentacion-y-entregables.png) y [video](../VideoExplicacionUniSabana.mp4). |
 
 ## Consultar las fuentes originales
 
@@ -65,4 +65,4 @@ El push a `main` activó las tres etapas. El registro devolvió el digest de la 
 - [Commit de código](https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/commit/9cee1b872de376736def51937c07f0cf2ce9f20f)
 - [Commit de configuración](https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/commit/c5c3ddbcae72c42108542a20af2e162b7ee66b75)
 
-La [grabación final](../Video%20de%20presentacion.mp4) presenta el recorrido con los pantallazos del run. Los enlaces locales permiten revisar la entrega extraída, incluso sin iniciar sesión en el repositorio.
+La [grabación final](../VideoExplicacionUniSabana.mp4) presenta el recorrido con los pantallazos del run. Los enlaces locales permiten revisar la entrega extraída, incluso sin iniciar sesión en el repositorio.

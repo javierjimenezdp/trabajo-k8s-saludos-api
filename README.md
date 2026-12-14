@@ -5,7 +5,7 @@
 Saludos API es un microservicio HTTP en Python. Devuelve un saludo por entorno, expone sondas de salud y publica el SHA del código con el que se construyó su imagen. La entrega incluye Docker, Helm, Kubernetes, GitHub Actions y Argo CD.
 
 - [Pantallazos directos, evidencia E2E y matriz de la rúbrica](evidencia/README.md)
-- [Video de presentación](Video%20de%20presentacion.mp4)
+- [Grabación final de Javier Jiménez (3 min 05 s)](VideoExplicacionUniSabana.mp4)
 - [Descargar el ZIP final desde GitHub](https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/releases/tag/entrega-k8s)
 - [Ejecución de verificación en GitHub Actions](https://github.com/javierjimenezdp/trabajo-k8s-saludos-api/actions/runs/49209719401)
 
@@ -240,7 +240,7 @@ La respuesta demo incluye `entorno=demo`, `mensaje=Hola desde Argo CD` y el SHA 
 
 ## 10. Entregables y evaluación
 
-El ZIP contiene el código, la documentación, el índice visual, los extractos de los registros y el video `Video de presentacion.mp4`. Abre primero el [índice de evidencia](evidencia/README.md). La matriz vincula cada punto de la actividad con el archivo de implementación, la imagen y el resultado observado.
+El ZIP contiene el código, la documentación, el índice visual, los extractos de los registros y la grabación `VideoExplicacionUniSabana.mp4`. Abre primero el [índice de evidencia](evidencia/README.md). La matriz vincula cada punto de la actividad con el archivo de implementación, la imagen y el resultado observado.
 
 - [Documentación de sincronización automática de Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
 - [Documentación de publicación de imágenes Docker en GitHub Actions](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)
